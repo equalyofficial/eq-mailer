@@ -85,3 +85,101 @@ export function generateOtpEmail(otp: string): string {
 </html>
   `;
 }
+
+export function generateWelcomeEmail(name: string): string {
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Equaly</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#333333;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f5;padding:50px 0;">
+    <tr>
+      <td align="center">
+        <table width="100%" max-width="480px" cellpadding="0" cellspacing="0" border="0"
+          style="background-color:#ffffff;border-radius:12px;padding:40px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.04);border:1px solid #eaeaea;max-width:480px;margin:auto;">
+          <tr>
+            <td align="center" style="padding-bottom:30px;">
+              <img src="https://api.equaly.dev/icon.png" alt="Equaly Logo" width="80"
+                style="display:block;margin:auto;border:none;outline:none;text-decoration:none;border-radius:18px;" />
+              <div style="margin-top:14px;font-size:22px;font-weight:700;color:#111111;letter-spacing:-0.3px;">
+                Equaly
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:24px;font-weight:700;padding-bottom:15px;color:#111111;">
+              Welcome, ${name}!
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:15px;color:#666666;padding-bottom:30px;line-height:1.6;">
+              We're thrilled to have you on board. Equaly is here to help you split expenses easily.
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:13px;color:#999999;border-top:1px solid #eaeaea;padding-top:25px;line-height:1.5;">
+              If you have any questions, feel free to contact support.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `;
+}
+
+export function generateLoginEmail(device: string, location: string): string {
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Login Detected</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#333333;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f5;padding:50px 0;">
+    <tr>
+      <td align="center">
+        <table width="100%" max-width="480px" cellpadding="0" cellspacing="0" border="0"
+          style="background-color:#ffffff;border-radius:12px;padding:40px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.04);border:1px solid #eaeaea;max-width:480px;margin:auto;">
+          <tr>
+            <td align="center" style="padding-bottom:30px;">
+              <img src="https://api.equaly.dev/icon.png" alt="Equaly Logo" width="80"
+                style="display:block;margin:auto;border:none;outline:none;text-decoration:none;border-radius:18px;" />
+              <div style="margin-top:14px;font-size:22px;font-weight:700;color:#111111;letter-spacing:-0.3px;">
+                Equaly
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:24px;font-weight:700;padding-bottom:15px;color:#111111;">
+              New Login Detected
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:15px;color:#666666;padding-bottom:30px;line-height:1.6;">
+              Your account was just signed in from a new device.<br/><br/>
+              <strong>Device:</strong> ${device}<br/>
+              <strong>Location:</strong> ${location}
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:13px;color:#999999;border-top:1px solid #eaeaea;padding-top:25px;line-height:1.5;">
+              If this was you, you can ignore this email. If this wasn't you, please secure your account immediately.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `;
+}

@@ -8,6 +8,15 @@ export interface SendOTPRequest {
   to: string;
   otp: number;
 }
+export interface SendWelcomeRequest {
+  to: string;
+  name: string;
+}
+export interface SendLoginRequest {
+  to: string;
+  device: string;
+  location: string;
+}
 export interface SendEmailSuccessResponse {
   success: true;
   sent: number;
