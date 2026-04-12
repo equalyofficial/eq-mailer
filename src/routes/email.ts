@@ -7,8 +7,9 @@ import {
   SendOTPRequest,
   SendWelcomeRequest,
   SendLoginRequest,
+  SendPasswordResetRequest,
 } from '../types';
-import { generateOtpEmail, generateWelcomeEmail, generateLoginEmail } from '../utils/otp';
+import { generateOtpEmail, generateWelcomeEmail, generateLoginEmail, generatePasswordResetEmail } from '../utils/otp';
 
 const router = Router();
 const isValidEmail = (email: string): boolean =>
@@ -162,6 +163,58 @@ router.post(
       });
     } catch (err) {
       console.error('🔥  Unhandled error in /3:', err);
+      res.status(500).json({
+        success: false,
+        error: 'Internal server error',
+      });
+    }
+  },
+);
+
+router.post(
+  '/4',
+  async (
+    req: Request<{}, SendEmailSuccessResponse | SendEmailFailureResponse | ApiErrorResponse, SendPasswordResetRequest>,
+    res: Response<SendEmailSuccessResponse | SendEmailFailureResponse | ApiErrorResponse>,
+  ): Promise<void> => {
+    try {
+      const { to, link } = req.body;
+
+      if (!to || !isValidEmail(to)) {
+        res.status(400).json({
+          success: false,
+          error: 'Valid "to" email address is required',
+        });
+        return;
+      }
+
+      if (!link) {
+        res.status(400).json({
+          success: false,
+          error: '"link" is required',
+        });
+        return;
+      }
+
+      const html = generatePasswordResetEmail(link);
+      const subject = `Reset your Equaly password`;
+
+      const { sent, failed, errors } = await sendEmails({ to: [to], subject, html });
+
+      if (failed === 0) {
+        res.status(200).json({ success: true, sent });
+        return;
+      }
+
+      const status = sent > 0 ? 207 : 500;
+      res.status(status).json({
+        success: false,
+        sent,
+        failed,
+        errors,
+      });
+    } catch (err) {
+      console.error('🔥  Unhandled error in /4:', err);
       res.status(500).json({
         success: false,
         error: 'Internal server error',

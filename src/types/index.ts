@@ -17,6 +17,10 @@ export interface SendLoginRequest {
   device: string;
   location: string;
 }
+export interface SendPasswordResetRequest {
+  to: string;
+  link: string;
+}
 export interface SendEmailSuccessResponse {
   success: true;
   sent: number;

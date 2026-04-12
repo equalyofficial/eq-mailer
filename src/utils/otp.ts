@@ -183,3 +183,63 @@ export function generateLoginEmail(device: string, location: string): string {
 </html>
   `;
 }
+
+export function generatePasswordResetEmail(link: string): string {
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset your password</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#333333;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f5;padding:50px 0;">
+    <tr>
+      <td align="center">
+        <table width="100%" max-width="480px" cellpadding="0" cellspacing="0" border="0"
+          style="background-color:#ffffff;border-radius:12px;padding:40px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.04);border:1px solid #eaeaea;max-width:480px;margin:auto;">
+          <tr>
+            <td align="center" style="padding-bottom:30px;">
+              <img src="https://api.equaly.dev/icon.png" alt="Equaly Logo" width="80"
+                style="display:block;margin:auto;border:none;outline:none;text-decoration:none;border-radius:18px;" />
+              <div style="margin-top:14px;font-size:22px;font-weight:700;color:#111111;letter-spacing:-0.3px;">
+                Equaly
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:24px;font-weight:700;padding-bottom:15px;color:#111111;">
+              Reset your password
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:15px;color:#666666;padding-bottom:30px;line-height:1.6;">
+              We received a request to reset your password. Click the button below to choose a new one.
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding-bottom:30px;">
+              <a href="${link}" style="display:inline-block;padding:12px 24px;background-color:#000000;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600;">Reset Password</a>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:13px;color:#666666;padding-bottom:30px;line-height:1.6;">
+              If the button doesn't work, copy and paste this link into your browser:<br/>
+              <br/>
+              <a href="${link}" style="color:#000000;word-break:break-all;">${link}</a>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="font-size:13px;color:#999999;border-top:1px solid #eaeaea;padding-top:25px;line-height:1.5;">
+              If you didn't request a password reset, you can safely ignore this email. Your password won't change until you create a new one.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `;
+}
